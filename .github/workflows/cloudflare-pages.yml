@@ -11,10 +11,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .pages-dist/assets/images
+          cp index.html privacy-policy.html terms.html refund-policy.html robots.txt .pages-dist/
+          cp -R css js .pages-dist/
+          cat .github/asset-source/ramji-logo.part*.b64 | base64 --decode > .pages-dist/assets/images/ramji-logo.webp
+          cat .github/asset-source/udyam-registration-199.part*.b64 | base64 --decode > .pages-dist/assets/images/udyam-registration-199.webp
+          python - <<'PY'
+          from pathlib import Path
+          for name in ("ramji-logo.webp", "udyam-registration-199.webp"):
+              data = (Path(".pages-dist/assets/images") / name).read_bytes()
+              if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+                  raise SystemExit(f"Invalid WebP asset: {name}")
+              print(f"Verified {name}: {len(data)} bytes")
+          PY
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
-          command: pages deploy . --project-name=ramji-udyam --branch=main
+          command: pages deploy .pages-dist --project-name=ramji-udyam --branch=main
