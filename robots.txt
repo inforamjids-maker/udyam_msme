@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://ramji-udyam.pages.dev/sitemap.xml
