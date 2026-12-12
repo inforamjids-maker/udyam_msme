@@ -1,0 +1,12 @@
+name = "udyam-msme"
+main = "index.js"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+[vars]
+PAYMENT_MODE = "test"
+TEST_AMOUNT_PAISE = "100"
+DISPLAY_FEE_INR = "199"
+SITE_BASE_URL = "https://ramji-udyam.pages.dev"
+WORKER_BASE_URL = "https://udyam-msme.info-ramjids.workers.dev"
+ALLOWED_ORIGINS = "https://ramji-udyam.pages.dev,https://inforamjids-maker.github.io"

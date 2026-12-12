@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .pages-dist/assets/images
-          cp index.html privacy-policy.html terms.html refund-policy.html robots.txt .pages-dist/
+          cp *.html sitemap.xml robots.txt .pages-dist/
           cp -R css js .pages-dist/
           cat .github/asset-source/ramji-logo.part*.b64 | base64 --decode > .pages-dist/assets/images/ramji-logo.webp
           cat .github/asset-source/udyam-registration-199.part*.b64 | base64 --decode > .pages-dist/assets/images/udyam-registration-199.webp
